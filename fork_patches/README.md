@@ -48,6 +48,10 @@ The build script assumes:
 
 Override paths with environment variables when needed.
 
+Cargo builds use two parallel jobs by default to keep peak memory usage within
+GitHub-hosted runner limits. Override this with `CARGO_BUILD_JOBS` when more or
+less parallelism is appropriate.
+
 Default local paths:
 
 - `LLVM_TOOLCHAIN_ROOT=$HOME/opt/clang-22.1.8-x86_64-unknown-linux-gnu`

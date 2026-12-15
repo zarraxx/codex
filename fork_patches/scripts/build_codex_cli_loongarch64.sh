@@ -15,6 +15,7 @@ OPENSSL_STAGE_DIR=${OPENSSL_STAGE_DIR:-"$CODEX_RS_DIR/target/fork-support/$TARGE
 RUSTY_V8_MIRROR=${RUSTY_V8_MIRROR:-https://github.com/zarraxx/rusty_v8/releases/download}
 BUILD_LOG=${BUILD_LOG:-"/tmp/codex-loongarch64-cargo-build-$(date -u +%Y%m%dT%H%M%SZ).log"}
 BINARIES=${BINARIES:-"codex codex-code-mode-host codex-responses-api-proxy bwrap"}
+CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2}
 STRIP_BIN=${STRIP_BIN:-"$LLVM_TOOLCHAIN_ROOT/bin/$TARGET-strip"}
 PATCHELF_BIN=${PATCHELF_BIN:-patchelf}
 
@@ -151,6 +152,7 @@ export PKG_CONFIG_SYSROOT_DIR="$OPENSSL_SYSROOT"
 export PKG_CONFIG_LIBDIR="$OPENSSL_SYSROOT/usr/lib/loongarch64-linux-gnu/pkgconfig:$OPENSSL_SYSROOT/usr/lib/pkgconfig:$OPENSSL_SYSROOT/usr/share/pkgconfig"
 export OPENSSL_NO_PKG_CONFIG=1
 export RUSTY_V8_MIRROR
+export CARGO_BUILD_JOBS
 if [[ -n "${RUSTY_V8_ARCHIVE:-}" ]]; then
   export RUSTY_V8_ARCHIVE
 fi

@@ -47,6 +47,7 @@ EOF
 cat > "$toolchain_root/bin/cargo" <<'EOF'
 #!/bin/sh
 printf 'cargo %s\n' "$*" >> "$TEST_EVENT_LOG"
+printf 'cargo_jobs=%s\n' "${CARGO_BUILD_JOBS:-}" >> "$TEST_EVENT_LOG"
 case " $* " in
   *' --bin bwrap '*)
     bwrap_path="$CODEX_RS_DIR/target/$TARGET/$PROFILE/bwrap"
@@ -85,5 +86,10 @@ expected_digest=$(sha256sum "$bwrap_path" | awk '{print $1}')
 recorded_digest=$(cat "$TEST_ROOT/recorded-digest")
 if [[ "$recorded_digest" != "$expected_digest" ]]; then
   echo "Codex build did not receive the final patched bwrap digest" >&2
+  exit 1
+fi
+
+if [[ "$(grep -Fxc 'cargo_jobs=2' "$TEST_ROOT/events.log")" -ne 2 ]]; then
+  echo "Cargo builds did not use the memory-conserving default job count" >&2
   exit 1
 fi
